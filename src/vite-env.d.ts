@@ -1,0 +1,7 @@
+interface ImportMetaEnv {
+  readonly VITE_INQUIRY_ENDPOINT?: string
+}
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv
+}

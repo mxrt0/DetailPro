@@ -1,0 +1,122 @@
+@import '@fontsource-variable/unbounded';
+@import '@fontsource-variable/onest';
+@import 'tailwindcss';
+
+@theme {
+  --color-night: #121315;
+  --color-coal: #18191c;
+  --color-graphite: #212226;
+  --color-line: #2c2d32;
+  --color-gold: #c8a96e;
+  --color-gold-soft: #ddc69b;
+  --color-paper: #f1ece3;
+  --color-mist: #a39e95;
+
+  --font-display: 'Unbounded Variable', 'Segoe UI', sans-serif;
+  --font-sans: 'Onest Variable', 'Segoe UI', system-ui, sans-serif;
+
+  --text-display: clamp(2.6rem, 1.4rem + 4.6vw, 5.75rem);
+  --text-display--line-height: 1.02;
+  --text-title: clamp(1.85rem, 1.3rem + 2vw, 3rem);
+  --text-title--line-height: 1.1;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-sweep: sweep 1.6s var(--ease-out-soft) 0.5s both;
+  --animate-rise: rise 0.9s var(--ease-out-soft) both;
+
+  @keyframes sweep {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-night font-sans text-paper antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    @apply bg-gold text-night;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-gold;
+  }
+
+  dialog::backdrop {
+    background: rgb(8 8 9 / 0.88);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.8s var(--ease-out-soft),
+      transform 0.8s var(--ease-out-soft);
+  }
+
+  .reveal[data-visible='true'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
