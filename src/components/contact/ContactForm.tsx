@@ -131,7 +131,7 @@ export function ContactForm() {
             onBlur={onBlur('name')}
             aria-invalid={Boolean(errors.name)}
             aria-describedby={describedBy('name')}
-            className={`${controlClass} h-12 border-line`}
+            className={`${controlClass} h-12 border-edge`}
           />
         </Field>
         <Field id="phone" label="Телефон" error={errors.phone}>
@@ -147,7 +147,7 @@ export function ContactForm() {
             onBlur={onBlur('phone')}
             aria-invalid={Boolean(errors.phone)}
             aria-describedby={describedBy('phone')}
-            className={`${controlClass} h-12 border-line`}
+            className={`${controlClass} h-12 border-edge`}
           />
         </Field>
         <Field id="email" label="Имейл" optional error={errors.email}>
@@ -162,7 +162,7 @@ export function ContactForm() {
             onBlur={onBlur('email')}
             aria-invalid={Boolean(errors.email)}
             aria-describedby={describedBy('email')}
-            className={`${controlClass} h-12 border-line`}
+            className={`${controlClass} h-12 border-edge`}
           />
         </Field>
         <Field id="topic" label="Услуга" error={errors.topic}>
@@ -174,7 +174,7 @@ export function ContactForm() {
             onBlur={onBlur('topic')}
             aria-invalid={Boolean(errors.topic)}
             aria-describedby={describedBy('topic')}
-            className={`${controlClass} h-12 appearance-none border-line bg-[url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23a39e95'%20stroke-width='2'%3E%3Cpath%20d='m6%209%206%206%206-6'/%3E%3C/svg%3E")] bg-[length:1.1rem] bg-[position:right_1rem_center] bg-no-repeat pr-11`}
+            className={`${controlClass} h-12 appearance-none border-edge bg-[url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23a39e95'%20stroke-width='2'%3E%3Cpath%20d='m6%209%206%206%206-6'/%3E%3C/svg%3E")] bg-[length:1.1rem] bg-[position:right_1rem_center] bg-no-repeat pr-11`}
           >
             <option value="" disabled>
               Изберете услуга
@@ -207,7 +207,7 @@ export function ContactForm() {
             onBlur={onBlur('message')}
             aria-invalid={Boolean(errors.message)}
             aria-describedby={describedBy('message', true)}
-            className={`${controlClass} resize-y border-line py-3`}
+            className={`${controlClass} resize-y border-edge py-3`}
           />
         </Field>
       </div>
@@ -242,7 +242,7 @@ export function ContactForm() {
         <div ref={statusRef} tabIndex={-1} role="alert" className="mt-8 flex gap-3 border border-red-400/40 bg-red-400/5 p-5 outline-none">
           <CircleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-red-300" />
           <p className="leading-relaxed">
-            Запитването не беше изпратено поради проблем с връзката. Опитайте отново след малко или ни се обадете на{' '}
+            Запитването не беше изпратено. Опитайте отново след малко или ни се обадете на{' '}
             <a href={site.contact.phoneHref} className="whitespace-nowrap text-gold hover:text-gold-soft">
               {site.contact.phoneDisplay}
             </a>

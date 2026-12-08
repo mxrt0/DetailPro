@@ -77,6 +77,7 @@ export const galleryItems: GalleryItem[] = [
   {
     category: 'exterior',
     caption: 'Почистване на джантите и спирачните апарати',
+    wide: true,
     image: {
       id: '1565689876697-e467b6c54da2',
       alt: 'Измиване на червена джанта с пяна',
@@ -85,6 +86,7 @@ export const galleryItems: GalleryItem[] = [
   {
     category: 'correction',
     caption: 'Полиран лак без холограми',
+    wide: true,
     image: {
       id: '1711513503808-53380d724182',
       alt: 'Червен спортен автомобил в осветено студио след полиране',

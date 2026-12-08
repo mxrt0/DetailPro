@@ -88,7 +88,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <ButtonLink href="#contact" className={`hidden max-sm:h-10 max-sm:px-4 ${open ? '' : 'min-[400px]:inline-flex'} sm:inline-flex`}>
+          <ButtonLink href="#contact" className={`max-sm:h-10 max-sm:px-4 ${open ? 'max-sm:hidden' : 'max-[339px]:hidden'}`}>
             Запази час
           </ButtonLink>
           <button

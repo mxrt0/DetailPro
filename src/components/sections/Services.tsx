@@ -15,7 +15,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
   return (
     <Reveal as="li" delay={(index % 3) * 90} className="flex">
       <article className="group flex w-full flex-col border border-line bg-coal transition-colors duration-500 hover:border-gold/50">
-        <div className="relative aspect-[4/3] overflow-hidden">
+        <div className="relative aspect-[16/10] overflow-hidden sm:aspect-[4/3]">
           <Photo
             image={service.image}
             sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"

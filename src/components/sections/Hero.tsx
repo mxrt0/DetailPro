@@ -13,8 +13,8 @@ export function Hero() {
     >
       <picture>
         <source
-          media="(max-width: 767px) and (orientation: portrait)"
-          srcSet={unsplashSrcSet(heroImages.tall.id, [480, 768, 1080])}
+          media="(max-width: 1023px) and (orientation: portrait)"
+          srcSet={unsplashSrcSet(heroImages.tall.id, [480, 768, 1080, 1440])}
           sizes="100vw"
         />
         <source srcSet={unsplashSrcSet(heroImages.wide.id, [1080, 1440, 1920, 2560])} sizes="100vw" />
@@ -32,7 +32,7 @@ export function Hero() {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 hidden bg-[linear-gradient(to_right,#000_24%,rgb(0_0_0/0.55)_36%,transparent_55%)] md:block"
+        className="absolute inset-0 -z-10 hidden bg-[linear-gradient(to_right,#000_24%,rgb(0_0_0/0.55)_36%,transparent_55%)] md:block max-lg:portrait:hidden"
       />
 
       <Container>

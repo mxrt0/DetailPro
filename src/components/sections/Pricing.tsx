@@ -61,7 +61,7 @@ function PackageCard({ pkg, index }: { pkg: PricingPackage; index: number }) {
 
 export function Pricing() {
   return (
-    <section id="pricing" aria-labelledby="pricing-title" className="py-24 sm:py-32">
+    <section id="pricing" aria-labelledby="pricing-title" className="border-t border-line py-24 sm:py-32">
       <Container>
         <SectionHeader
           id="pricing-title"

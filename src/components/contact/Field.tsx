@@ -11,7 +11,7 @@ type FieldProps = {
 }
 
 export const controlClass =
-  'block w-full rounded-[3px] border bg-night px-4 text-paper placeholder:text-mist/60 transition-colors duration-300 focus:border-gold focus:outline-none aria-[invalid=true]:border-red-400/80'
+  'block w-full rounded-[3px] border bg-night px-4 text-paper placeholder:text-mist/80 transition-colors duration-300 hover:border-paper/60 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold aria-[invalid=true]:border-red-400/80'
 
 export function Field({ id, label, error, hint, optional, className = '', children }: FieldProps) {
   return (

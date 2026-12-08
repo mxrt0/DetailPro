@@ -41,7 +41,8 @@ src/
   types.ts         Shared TypeScript types
 ```
 
-Page order: Hero → Услуги → За нас (why choose us) → Цени → Как работим → Галерия → Отзиви → Въпроси → Контакти.
+Page order follows the navigation: Hero → Услуги → Цени → Как работим → Галерия → За нас (why choose us) → Отзиви →
+Въпроси → Контакти.
 
 ## Adapting the site for a real business
 

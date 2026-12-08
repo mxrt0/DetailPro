@@ -16,13 +16,13 @@ export default function App() {
   return (
     <InquiryProvider>
       <Header />
-      <main id="main">
+      <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <Services />
-        <About />
         <Pricing />
         <Process />
         <Gallery />
+        <About />
         <Testimonials />
         <Faq />
         <Contact />

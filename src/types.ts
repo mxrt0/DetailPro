@@ -56,6 +56,7 @@ export type GalleryItem = {
   category: GalleryCategory
   caption: string
   featured?: boolean
+  wide?: boolean
 }
 
 export type NavItem = {
