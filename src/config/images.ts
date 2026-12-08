@@ -1,15 +1,9 @@
 import type { ImageAsset } from '../types'
 
-export const heroImages = {
-  wide: {
-    id: '1485291571150-772bcfc10da5',
-    alt: 'Черен седан в тъмно студио, светлината очертава линията на каросерията',
-  },
-  tall: {
-    id: '1567808291548-fc3ee04dbcf0',
-    alt: 'Черен спортен автомобил под студийно осветление в подземен гараж',
-  },
-} satisfies Record<string, ImageAsset>
+export const heroImage: ImageAsset = {
+  id: '1485291571150-772bcfc10da5',
+  alt: 'Черен седан в тъмно студио, светлината очертава линията на каросерията',
+}
 
 export const aboutImage: ImageAsset = {
   id: '1632823469850-2f77dd9c7f93',

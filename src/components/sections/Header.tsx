@@ -89,7 +89,8 @@ export function Header() {
 
         <div className="flex items-center gap-3">
           <ButtonLink href="#contact" className={`max-sm:h-10 max-sm:px-4 ${open ? 'max-sm:hidden' : 'max-[339px]:hidden'}`}>
-            Запази час
+            <span className="sm:hidden">Запитване</span>
+            <span className="max-sm:hidden">Изпрати запитване</span>
           </ButtonLink>
           <button
             ref={toggleRef}
@@ -134,7 +135,7 @@ export function Header() {
           </nav>
           <div className="flex flex-col gap-4">
             <ButtonLink href="#contact" size="lg" onClick={navigateFromMenu}>
-              Запази час
+              Изпрати запитване
             </ButtonLink>
             <ButtonLink href={site.contact.phoneHref} variant="outline" size="lg">
               <Phone className="size-4" aria-hidden="true" />
