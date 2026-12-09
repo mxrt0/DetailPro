@@ -23,6 +23,7 @@ export type PricingPackage = {
   id: PackageId
   name: string
   description: string
+  includes?: PackageId
   features: string[]
   recommended?: boolean
 }

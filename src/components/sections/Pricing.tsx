@@ -1,7 +1,6 @@
-import { Check } from 'lucide-react'
-import { packages } from '../../config/packages'
+import { Check, Info } from 'lucide-react'
+import { packageName, packages } from '../../config/packages'
 import { packagePrices } from '../../config/prices'
-import { site } from '../../config/site'
 import { useInquiry } from '../../context/inquiry'
 import { formatPrice } from '../../lib/format'
 import type { PricingPackage } from '../../types'
@@ -37,7 +36,10 @@ function PackageCard({ pkg, index }: { pkg: PricingPackage; index: number }) {
           <span className="text-sm text-mist">от</span>
           <span className="font-display text-4xl font-medium tracking-tight">{formatPrice(packagePrices[pkg.id])}</span>
         </p>
-        <ul className="mt-7 flex-1 space-y-3.5">
+        <p className="mt-7 font-medium text-gold-soft">
+          {pkg.includes ? `Всичко от „${packageName(pkg.includes)}“, плюс:` : 'Включва:'}
+        </p>
+        <ul className="mt-4 flex-1 space-y-3.5">
           {pkg.features.map((feature) => (
             <li key={feature} className="flex gap-3 text-[0.975rem] leading-snug">
               <Check aria-hidden="true" strokeWidth={1.8} className="mt-0.5 size-4 shrink-0 text-gold" />
@@ -46,7 +48,7 @@ function PackageCard({ pkg, index }: { pkg: PricingPackage; index: number }) {
           ))}
         </ul>
         <ButtonLink
-          href="#contact"
+          href="#inquiry-form"
           onClick={() => setTopic(pkg.id)}
           variant={pkg.recommended ? 'primary' : 'outline'}
           className="mt-9 w-full"
@@ -73,10 +75,12 @@ export function Pricing() {
             <PackageCard key={pkg.id} pkg={pkg} index={index} />
           ))}
         </ul>
-        <p className="mt-8 max-w-3xl text-sm text-mist">
-          {site.demoMode && 'Цените са примерни и служат за демонстрация. '}
-          Посочените суми са за лек автомобил със средни размери. За джипове, ванове и силно замърсени автомобили цената
-          се уточнява след оглед.
+        <p className="mt-10 flex max-w-3xl gap-3 text-[0.95rem] leading-relaxed text-mist">
+          <Info aria-hidden="true" strokeWidth={1.8} className="mt-1 size-4 shrink-0 text-gold" />
+          <span>
+            Посочените цени са примерни и са за лек автомобил със средни размери. Крайната цена се определя според
+            размера, състоянието и индивидуалните нужди на автомобила.
+          </span>
         </p>
       </Container>
     </section>

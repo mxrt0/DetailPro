@@ -1,8 +1,11 @@
-import { CircleAlert, CircleCheck, Info, LoaderCircle, Mail, Phone } from 'lucide-react'
+import { CircleAlert, CircleCheck, Info, LoaderCircle, Mail, PackageCheck, Phone } from 'lucide-react'
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { inquiryTopics, type InquiryTopic } from '../../config/inquiry'
+import { findPackage } from '../../config/packages'
+import { packagePrices } from '../../config/prices'
 import { site } from '../../config/site'
 import { useInquiry } from '../../context/inquiry'
+import { formatPrice } from '../../lib/format'
 import {
   inquiryMailto,
   isInquiryConfigured,
@@ -38,6 +41,7 @@ export function ContactForm() {
   const statusRef = useRef<HTMLDivElement>(null)
 
   const data: InquiryData = { ...form, topic }
+  const selectedPackage = findPackage(topic)
 
   const update = (field: InquiryField, value: string | boolean) => {
     if (field === 'topic') setTopic(value as InquiryTopicId | '')
@@ -114,11 +118,30 @@ export function ContactForm() {
   }
 
   return (
-    <form ref={formRef} noValidate onSubmit={onSubmit} aria-labelledby="contact-form-title" className="border border-line bg-coal p-6 sm:p-10">
+    <form
+      id="inquiry-form"
+      ref={formRef}
+      noValidate
+      onSubmit={onSubmit}
+      aria-labelledby="contact-form-title"
+      className="border border-line bg-coal p-6 sm:p-10"
+    >
       <h3 id="contact-form-title" className="text-xl font-semibold">
         Изпратете запитване
       </h3>
       <p className="mt-2 text-mist">Полетата без отбелязване „по желание“ са задължителни.</p>
+
+      <div role="status">
+        {selectedPackage && (
+          <div className="mt-6 flex gap-3 border border-gold/50 bg-gold/5 p-4 sm:px-5">
+            <PackageCheck aria-hidden="true" strokeWidth={1.6} className="mt-0.5 size-5 shrink-0 text-gold" />
+            <p className="leading-relaxed">
+              Избрахте пакет „{selectedPackage.name}“, от {formatPrice(packagePrices[selectedPackage.id])}.{' '}
+              <span className="text-mist">Можете да го смените в поле „Услуга“.</span>
+            </p>
+          </div>
+        )}
+      </div>
 
       <div className="mt-8 grid gap-6 sm:grid-cols-2">
         <Field id="name" label="Име" error={errors.name}>

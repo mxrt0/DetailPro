@@ -1,10 +1,10 @@
-import type { PricingPackage } from '../types'
+import type { PackageId, PricingPackage } from '../types'
 
 export const packages: PricingPackage[] = [
   {
     id: 'basic',
     name: 'Базова грижа',
-    description: 'Редовна поддръжка за автомобил, който е в добро състояние.',
+    description: 'Редовна поддръжка отвън и отвътре за автомобил в добро състояние.',
     features: [
       'Ръчно измиване с активна пяна',
       'Почистване на джанти и гуми',
@@ -17,10 +17,10 @@ export const packages: PricingPackage[] = [
   {
     id: 'complete',
     name: 'Пълен детайлинг',
-    description: 'Задълбочено почистване отвън и отвътре, след което автомобилът изглежда и се усеща като нов.',
+    description: 'Дълбоко почистване на салона и каросерията и освежаване на лака.',
     recommended: true,
+    includes: 'basic',
     features: [
-      'Всичко от „Базова грижа“',
       'Деконтаминация на боята с глина',
       'Дълбоко почистване на тапицерия и мокети',
       'Почистване и подхранване на кожа',
@@ -32,14 +32,22 @@ export const packages: PricingPackage[] = [
   {
     id: 'premium',
     name: 'Премиум защита',
-    description: 'Корекция на лака и дълготрайна керамична защита за автомобили, на които държите.',
+    description: 'Корекция на лака и керамично покритие вместо восък.',
+    includes: 'complete',
     features: [
-      'Всичко от „Пълен детайлинг“',
       'Многоетапна корекция на лака',
       'Керамично покритие на боята',
       'Керамична защита на джанти и стъкла',
       'Обработка на външни пластмаси',
-      'Контролен преглед след 30 дни',
+      'Съвети за поддръжка след нанасянето',
     ],
   },
 ]
+
+export function findPackage(id: string) {
+  return packages.find((pkg) => pkg.id === id)
+}
+
+export function packageName(id: PackageId) {
+  return findPackage(id)?.name ?? ''
+}
