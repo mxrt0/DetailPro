@@ -3,6 +3,8 @@
 A one-page marketing website for a fictional Bulgarian car detailing studio. All visitor-facing text is in Bulgarian.
 The project is built as a portfolio piece and as a starting point for real client sites.
 
+Live demo: https://detailpro.martinterziev.dev
+
 **Stack:** React 19, Vite, TypeScript, Tailwind CSS v4, Lucide icons, self-hosted variable fonts (Unbounded for headings, Onest for body text, both with Cyrillic).
 
 ## Getting started
